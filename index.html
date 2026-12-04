@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Salon in Abu Dhabi | Stories Kids Salon</title>
+<meta name="description" content="Stories Kids Salon in Mohamed Bin Zayed City, Abu Dhabi: haircuts, nails and gentle hair care for boys and girls. Book your appointment on Fresha.">
+<link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&family=Baloo+Bhaijaan+2:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!--
+  Text that changes language has a data-i18n="key" attribute.
+  English and Arabic text for every key is in assets/js/main.js (the "translations" object).
+  Placeholders in [BRACKETS] still need the client's real details.
+-->
+
+<!-- Top bar -->
+<div class="topbar">
+  <span data-i18n="topAddress">My Town Center, Z23 · Mohamed Bin Zayed City, Abu Dhabi</span>
+  <span class="topbar__sep">|</span>
+  <span data-i18n="topHours">Open daily · [OPENING HOURS]</span>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#top" class="header__logo" aria-label="Stories Kids Salon">
+      <img src="assets/img/logo-main.png" alt="Stories Kids Salon">
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="Main">
+      <a class="nav__link is-active" href="#top" data-i18n="navHome">Home</a>
+      <div class="dropdown" id="servicesDropdown">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="servicesMenu">
+          <span data-i18n="navServices">Services</span>
+          <svg class="dropdown__chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown__menu" id="servicesMenu">
+          <a class="nav__link" href="#services"><img src="assets/img/ic-services.png" alt=""><span data-i18n="svc1Name">Boys’ Hair</span></a>
+          <a class="nav__link" href="#services"><img src="assets/img/ic-customers.png" alt=""><span data-i18n="svc2Name">Girls’ Hair</span></a>
+          <a class="nav__link" href="#services"><img src="assets/img/ic-prices.png" alt=""><span data-i18n="svc3Name">Girls’ Nails</span></a>
+          <a class="nav__link" href="#services"><img src="assets/img/ic-products.png" alt=""><span data-i18n="svc4Name">Girls’ Hair Treatments</span></a>
+        </div>
+      </div>
+      <a class="nav__link" href="#why" data-i18n="navAbout">About Us</a>
+      <a class="nav__link" href="#blogs" data-i18n="navBlogs">Blogs</a>
+      <a class="nav__link" href="#visit" data-i18n="navContact">Contact Us</a>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+      </div>
+      <a href="#book" class="btn btn--yellow" data-i18n="book">Book Appointment</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 Hero -->
+<section id="top" class="container hero">
+  <div class="hero__text">
+    <div class="hero__badge"><span class="hero__rating">★ 4.8/5</span><span data-i18n="heroBadge">Loved by parents on Fresha</span></div>
+    <h1 class="hero__title">
+      <span data-i18n="h1a">Kids</span> <span class="pink" data-i18n="h1b">Salon</span><br>
+      <span class="hero__underline"><span data-i18n="h1c">in Abu Dhabi</span><svg aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 16 C 60 4, 110 22, 160 10 S 260 6, 296 14" fill="none" stroke="#DDCB61" stroke-width="8" stroke-linecap="round"/></svg></span>
+    </h1>
+    <p class="hero__lead" data-i18n="heroText">Happy haircuts, tiny nails and gentle hair care for boys and girls, in a bright, playful salon where every visit feels like a new story.</p>
+    <div class="hero__ctas">
+      <a href="#book" class="btn btn--blue btn--lg" data-i18n="book">Book Appointment</a>
+      <a href="#services" class="btn btn--white btn--lg" data-i18n="explore">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero__visual">
+    <img class="hero__deco hero__deco--swirl" src="assets/img/el-swirl.png" alt="" aria-hidden="true">
+    <img class="hero__deco hero__deco--loop" src="assets/img/el-loop.png" alt="" aria-hidden="true">
+    <div class="hero__arch">
+      <img src="assets/img/salon.jpg" alt="Inside Stories Kids Salon, colourful arches and styling chairs">
+    </div>
+    <img class="hero__robot" src="assets/img/robot.png" alt="Storybook, the salon's robot guide">
+    <div class="hero__bubble" data-i18n="bubble">Hi! I’m Storybook. Ready for your new look?</div>
+  </div>
+</section>
+
+<!-- 02 Trust factors -->
+<section class="container">
+  <div class="trust">
+    <div class="trust__item">
+      <img src="assets/img/ic-reviews.png" alt="">
+      <div><div class="trust__title" data-i18n="trust1Title">4.8/5 on Fresha</div><div class="trust__text" data-i18n="trust1Text">Rated by real parents</div></div>
+    </div>
+    <div class="trust__item">
+      <img src="assets/img/ic-story.png" alt="">
+      <div><div class="trust__title" data-i18n="trust2Title">Kid-friendly setting</div><div class="trust__text" data-i18n="trust2Text">Colourful, calm and fun</div></div>
+    </div>
+    <div class="trust__item">
+      <img src="assets/img/ic-location.png" alt="">
+      <div><div class="trust__title" data-i18n="trust3Title">Parking available</div><div class="trust__text" data-i18n="trust3Text">Right at My Town Center</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Services -->
+<section id="services" class="container services">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" data-i18n="svcEyebrow">What we do</div>
+      <h2 class="title" data-i18n="svcTitle">Our Services</h2>
+    </div>
+    <p class="services__intro" data-i18n="svcText">Pick a service, see what’s included, and book the time that suits your family.</p>
+  </div>
+  <div class="services__grid">
+    <a href="#services" class="card service-card service-card--mint">
+      <div class="service-card__top">
+        <img class="service-card__deco" src="assets/img/el-zigzag.png" alt="" aria-hidden="true">
+        <img class="service-card__icon" src="assets/img/ic-services.png" alt="">
+      </div>
+      <div class="service-card__body">
+        <h3 data-i18n="svc1Name">Boys’ Hair</h3>
+        <p data-i18n="svc1Text">Haircuts and trims in a relaxed chair, from the first cut to a sharp school style.</p>
+        <span class="service-card__more"><span data-i18n="view">View services</span> <span class="arrow">→</span></span>
+      </div>
+    </a>
+    <a href="#services" class="card service-card service-card--pink">
+      <div class="service-card__top">
+        <img class="service-card__deco" src="assets/img/el-swirl.png" alt="" aria-hidden="true">
+        <img class="service-card__icon" src="assets/img/ic-customers.png" alt="">
+      </div>
+      <div class="service-card__body">
+        <h3 data-i18n="svc2Name">Girls’ Hair</h3>
+        <p data-i18n="svc2Text">Cuts, styling and party hairdos with a gentle, patient touch.</p>
+        <span class="service-card__more"><span data-i18n="view">View services</span> <span class="arrow">→</span></span>
+      </div>
+    </a>
+    <a href="#services" class="card service-card service-card--yellow">
+      <div class="service-card__top">
+        <img class="service-card__deco" src="assets/img/el-loop.png" alt="" aria-hidden="true">
+        <img class="service-card__icon" src="assets/img/ic-prices.png" alt="">
+      </div>
+      <div class="service-card__body">
+        <h3 data-i18n="svc3Name">Girls’ Nails</h3>
+        <p data-i18n="svc3Text">Little manicures and fun colours with kid-friendly products.</p>
+        <span class="service-card__more"><span data-i18n="view">View services</span> <span class="arrow">→</span></span>
+      </div>
+    </a>
+    <a href="#services" class="card service-card service-card--beige">
+      <div class="service-card__top">
+        <img class="service-card__deco" src="assets/img/el-swirl.png" alt="" aria-hidden="true">
+        <img class="service-card__icon" src="assets/img/ic-products.png" alt="">
+      </div>
+      <div class="service-card__body">
+        <h3 data-i18n="svc4Name">Girls’ Hair Treatments</h3>
+        <p data-i18n="svc4Text">Gentle treatments that leave hair soft, healthy and shiny.</p>
+        <span class="service-card__more"><span data-i18n="view">View services</span> <span class="arrow">→</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- 04 Who we cater for -->
+<section class="container who">
+  <div class="who__box">
+    <div class="who__intro">
+      <img src="assets/img/logo-icon.png" alt="" aria-hidden="true">
+      <h2 class="who__title" data-i18n="whoTitle">Made for little ones</h2>
+      <p class="who__text" data-i18n="whoText">From the very first haircut to confident school-age styles, our team adapts every visit to your child.</p>
+    </div>
+    <div class="who__grid">
+      <div class="who-card who-card--yellow">
+        <span class="who-card__age" data-i18n="who1Age">3 months +</span>
+        <h3 data-i18n="who1Title">First haircut</h3>
+        <p data-i18n="who1Text">A special moment we keep calm and fun for baby and parents.</p>
+      </div>
+      <div class="who-card who-card--mint">
+        <span class="who-card__age" data-i18n="who2Age">Boys</span>
+        <h3 data-i18n="who2Title">Confident styles</h3>
+        <p data-i18n="who2Text">Neat, modern cuts that suit every age.</p>
+      </div>
+      <div class="who-card who-card--pink">
+        <span class="who-card__age" data-i18n="who3Age">Girls</span>
+        <h3 data-i18n="who3Title">Hair &amp; nails</h3>
+        <p data-i18n="who3Text">Cuts, hairdos, nails and gentle treatments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Gallery -->
+<section class="container gallery">
+  <div class="gallery__head">
+    <div class="eyebrow eyebrow--pink" data-i18n="galEyebrow">Take a peek</div>
+    <h2 class="title" data-i18n="galTitle">Inside the salon</h2>
+  </div>
+  <div class="gallery__grid">
+    <button class="gallery__item gallery__item--mint" type="button"><img src="assets/img/salon-chair.jpg" alt="Styling chair"></button>
+    <button class="gallery__item gallery__item--arch gallery__item--yellow" type="button"><img src="assets/img/salon.jpg" alt="Styling area" style="object-position: 55% center"></button>
+    <button class="gallery__item gallery__item--pink" type="button"><img src="assets/img/salon-arch.jpg" alt="Colourful arches"></button>
+    <button class="gallery__item gallery__item--arch gallery__item--mint" type="button"><img src="assets/img/salon.jpg" alt="Salon entrance" style="object-position: 20% center"></button>
+  </div>
+</section>
+
+<!-- 06 Why Stories Kids Salon -->
+<section id="why" class="why">
+  <img class="why__deco" src="assets/img/el-zigzag.png" alt="" aria-hidden="true">
+  <div class="container why__inner">
+    <div class="why__intro">
+      <div class="eyebrow eyebrow--yellow" data-i18n="whyEyebrow">Why parents choose us</div>
+      <h2 class="title" data-i18n="whyTitle">Why Stories Kids Salon</h2>
+      <p data-i18n="whyText">We keep visits calm for children and simple for parents: clean tools, kind hands and clear communication from start to finish.</p>
+    </div>
+    <div class="why__grid">
+      <div class="why-card"><img src="assets/img/ic-services.png" alt=""><div><h3 data-i18n="why1Title">Kind, patient team</h3><p data-i18n="why1Text">Stylists who know how to make children feel safe and smiling.</p></div></div>
+      <div class="why-card"><img src="assets/img/ic-products.png" alt=""><div><h3 data-i18n="why2Title">Natural products</h3><p data-i18n="why2Text">Gentle products chosen for children’s hair and skin.</p></div></div>
+      <div class="why-card"><img src="assets/img/ic-timings.png" alt=""><div><h3 data-i18n="why3Title">Clean &amp; sterilised</h3><p data-i18n="why3Text">Sterilised tools and a spotless space, every visit.</p></div></div>
+      <div class="why-card"><img src="assets/img/ic-contact.png" alt=""><div><h3 data-i18n="why4Title">Parents in the loop</h3><p data-i18n="why4Text">We agree the look with you before we start.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Testimonials -->
+<section class="container reviews" id="reviews">
+  <div class="section-head">
+    <h2 class="title" data-i18n="revTitle">Happy families</h2>
+    <div class="reviews__nav">
+      <button class="round-btn round-btn--white" type="button" id="revPrev" aria-label="Previous review"><span class="arrow-prev">←</span></button>
+      <button class="round-btn round-btn--yellow" type="button" id="revNext" aria-label="Next review"><span class="arrow-next">→</span></button>
+    </div>
+  </div>
+  <div class="review-card">
+    <img src="assets/img/ic-reviews.png" alt="">
+    <div class="review-card__body">
+      <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-card__text" id="revText">“My son used to be scared of haircuts, now he asks to go to Stories! The team is so patient.”</p>
+      <div class="review-card__meta"><strong id="revName">Sample parent review</strong><span data-i18n="viaFresha">Review on Fresha</span></div>
+    </div>
+  </div>
+  <div class="reviews__foot">
+    <div class="dots" id="revDots"><span class="is-active"></span><span></span><span></span></div>
+    <a href="#fresha" class="reviews__more"><span data-i18n="moreReviews">Read more reviews</span> <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 08 Appointment -->
+<section id="book" class="container book">
+  <div class="book__box">
+    <div class="book__head">
+      <div class="eyebrow eyebrow--green" data-i18n="bookEyebrow">Easy booking</div>
+      <h2 class="title" data-i18n="bookTitle">Book in 3 simple steps</h2>
+    </div>
+    <div class="book__steps">
+      <div class="step"><div class="step__num" data-i18n="step1N">1</div><h3 data-i18n="step1Title">Choose a service</h3><p data-i18n="step1Text">Hair, nails or a treatment.</p></div>
+      <div class="step"><div class="step__num" data-i18n="step2N">2</div><h3 data-i18n="step2Title">Pick a time</h3><p data-i18n="step2Text">Choose the day and time on Fresha.</p></div>
+      <div class="step"><div class="step__num" data-i18n="step3N">3</div><h3 data-i18n="step3Title">See you soon</h3><p data-i18n="step3Text">Get your confirmation right away.</p></div>
+    </div>
+    <div class="book__cta">
+      <!-- TODO: replace href with the salon's Fresha booking link -->
+      <a href="#fresha" class="btn btn--blue btn--lg" target="_blank" rel="noopener"><span data-i18n="bookFresha">Book on Fresha</span> <span class="arrow">→</span></a>
+      <p class="book__note" data-i18n="bookNote">Your appointment is confirmed through the Fresha booking platform.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Visit CTA -->
+<section id="visit" class="visit pattern-bg">
+  <div class="visit__card">
+    <div class="visit__info">
+      <h2 class="visit__title" data-i18n="visitTitle">Find us in Mohamed Bin Zayed City</h2>
+      <div class="visit__list">
+        <div class="visit__row"><img src="assets/img/ic-location.png" alt=""><span data-i18n="address">My Town Center, Z23, Mohamed Bin Zayed City, Abu Dhabi</span></div>
+        <div class="visit__row"><img src="assets/img/ic-timings.png" alt=""><span data-i18n="hours">[OPENING HOURS]</span></div>
+        <div class="visit__row"><img src="assets/img/ic-contact.png" alt=""><span dir="ltr">+971 [PHONE]</span></div>
+      </div>
+      <div class="visit__ctas">
+        <!-- TODO: replace href with the Google Maps link -->
+        <a href="#map" class="btn btn--yellow" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+        <a href="#book" class="btn btn--white" data-i18n="book">Book Appointment</a>
+      </div>
+    </div>
+    <div class="visit__map">
+      <!-- Replace this placeholder with a Google Maps <iframe> when ready -->
+      <svg aria-hidden="true" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice"><path d="M-10 120 L410 90 M-10 260 L410 300 M120 -10 L150 390 M290 -10 L250 390" stroke="#F8F6EB" stroke-width="18" fill="none"/><path d="M-10 190 C 120 170, 260 230, 410 200" stroke="#FFFFFF" stroke-width="10" fill="none"/></svg>
+      <div class="visit__pin">
+        <img src="assets/img/ic-location.png" alt=""><br>
+        <span data-i18n="mapPin">Stories Kids Salon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Blogs -->
+<section id="blogs" class="container blogs">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" data-i18n="blogEyebrow">Tips for parents</div>
+      <h2 class="title" data-i18n="blogTitle">From our blog</h2>
+    </div>
+    <a href="#blogs" class="btn btn--white" data-i18n="allArticles">All articles</a>
+  </div>
+  <div class="blogs__grid">
+    <a href="#blogs" class="card blog-card">
+      <div class="blog-card__img pattern-bg" style="background-position: 0% 10%"><span class="blog-card__tag" data-i18n="blog1Tag">First haircut</span></div>
+      <div class="blog-card__body"><h3 data-i18n="blog1Title">How to prepare your child for their first haircut</h3><p data-i18n="blog1Text">Simple steps that turn nerves into fun.</p><span class="blog-card__more"><span data-i18n="read">Read article</span> <span class="arrow">→</span></span></div>
+    </a>
+    <a href="#blogs" class="card blog-card">
+      <div class="blog-card__img pattern-bg" style="background-position: 45% 60%"><span class="blog-card__tag" data-i18n="blog2Tag">Hair care</span></div>
+      <div class="blog-card__body"><h3 data-i18n="blog2Title">An easy care routine for curly kids’ hair</h3><p data-i18n="blog2Text">Everyday tips for healthy curls.</p><span class="blog-card__more"><span data-i18n="read">Read article</span> <span class="arrow">→</span></span></div>
+    </a>
+    <a href="#blogs" class="card blog-card">
+      <div class="blog-card__img pattern-bg" style="background-position: 90% 30%"><span class="blog-card__tag" data-i18n="blog3Tag">Tips</span></div>
+      <div class="blog-card__body"><h3 data-i18n="blog3Title">How often should kids get a haircut?</h3><p data-i18n="blog3Text">A quick guide by age and hair type.</p><span class="blog-card__more"><span data-i18n="read">Read article</span> <span class="arrow">→</span></span></div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col footer__col--wide">
+      <img src="assets/img/logo-emblem.png" alt="Stories Kids Salon">
+      <p class="footer__about" data-i18n="footAbout">A children’s salon in Abu Dhabi where kind service and quality care help every child feel confident.</p>
+    </div>
+    <div class="footer__col">
+      <h3 data-i18n="navServices">Services</h3>
+      <div class="footer__links">
+        <a href="#services" data-i18n="svc1Name">Boys’ Hair</a>
+        <a href="#services" data-i18n="svc2Name">Girls’ Hair</a>
+        <a href="#services" data-i18n="svc3Name">Girls’ Nails</a>
+        <a href="#services" data-i18n="svc4Name">Girls’ Hair Treatments</a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h3 data-i18n="footVisit">Visit us</h3>
+      <p data-i18n="address">My Town Center, Z23, Mohamed Bin Zayed City, Abu Dhabi</p>
+      <p data-i18n="hours">[OPENING HOURS]</p>
+    </div>
+    <div class="footer__col">
+      <h3 data-i18n="footFollow">Follow us</h3>
+      <a href="https://www.instagram.com/stories.kids.salon/" target="_blank" rel="noopener">@stories.kids.salon</a>
+      <div style="margin-top: 22px"><a href="#book" class="btn btn--yellow" data-i18n="book">Book Appointment</a></div>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© 2026 Stories Kids Salon</span>
+    <span class="footer__legal"><a href="#privacy" data-i18n="privacy">Privacy Policy</a><a href="#terms" data-i18n="terms">Terms &amp; Conditions</a></span>
+  </div>
+</footer>
+
+<!-- Mobile booking button -->
+<div class="mobile-book"><a href="#book" class="btn btn--blue btn--lg" data-i18n="book">Book Appointment</a></div>
+
+<!-- Gallery lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Close">×</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
