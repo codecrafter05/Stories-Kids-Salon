@@ -1,0 +1,42 @@
+{# Draws one input. "spec" is (column, label, kind) from app/fields.py #}
+{% macro field(kind, row, spec, f) %}
+{% set column, label, type = spec %}
+{% set name = kind ~ "." ~ row.id ~ "." ~ column %}
+{% if type in ("text2", "area2") %}
+<div class="field pair">
+  {% for lang, title in (("en", "English"), ("ar", "العربية")) %}
+  {% set value = row[column ~ "_" ~ lang] %}
+  <label dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}"><span>{{ label }} <i>{{ title }}</i></span>
+    {% if type == "area2" %}<textarea name="{{ name }}_{{ lang }}" rows="3" data-editor>{{ value }}</textarea>
+    {% else %}<input name="{{ name }}_{{ lang }}" value="{{ value }}" maxlength="255">{% endif %}
+  </label>
+  {% endfor %}
+</div>
+{% elif type == "check" %}
+<label class="check"><input type="hidden" name="{{ name }}" value="0"><input type="checkbox" name="{{ name }}" value="1"{{ " checked" if row[column] }}>{{ label }}</label>
+{% elif type == "image" %}
+<div class="field picture">
+  <span>{{ label }}</span>
+  <div>
+    {% if row[column] %}<img src="/static/{{ row[column] }}" alt="">{% else %}<em>No picture yet</em>{% endif %}
+    <input type="file" name="{{ name }}" accept="image/jpeg,image/png,image/webp" aria-label="{{ label }}">
+    {% if row[column] %}<label class="check"><input type="checkbox" name="{{ name }}" value="">Remove picture</label>{% endif %}
+  </div>
+</div>
+{% elif type == "icon" %}
+<div class="field"><span>{{ label }}</span><div class="icons">
+  {% for icon in f.ICONS %}<label><input type="radio" name="{{ name }}" value="{{ icon }}"{{ " checked" if row[column] == icon }}><img src="/static/img/ic-{{ icon }}.png" alt="{{ icon }}"></label>{% endfor %}
+</div></div>
+{% elif type == "color" %}
+<div class="field"><span>{{ label }}</span><div class="icons">
+  {% for color in f.COLORS %}<label><input type="radio" name="{{ name }}" value="{{ color }}"{{ " checked" if row[column] == color }}><i class="dot dot--{{ color }}" title="{{ color }}"></i></label>{% endfor %}
+</div></div>
+{% else %}
+<div class="field"><label><span>{{ label }}</span><input type="{{ type }}" name="{{ name }}" value="{{ row[column] if row[column] is not none }}"{{ ' min=0' if type == 'number' }}></label></div>
+{% endif %}
+{% endmacro %}
+
+{% macro move(kind, id) %}
+<button class="small" name="action" value="up-{{ kind }}:{{ id }}" aria-label="Move up">Up</button>
+<button class="small" name="action" value="down-{{ kind }}:{{ id }}" aria-label="Move down">Down</button>
+{% endmacro %}

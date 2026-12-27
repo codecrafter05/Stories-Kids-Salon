@@ -1,0 +1,15 @@
+<section class="container section" id="services">
+  {{ m.head(site, s) }}
+  <div class="grid grid--3">
+    {% for p in site.service_pages(page) %}
+    <a class="card service tint--{{ p.color }}" href="{{ site.url(p.path) }}">
+      <div class="service__top tone--{{ p.color }}">
+        {% if p.image %}{{ m.picture(site, p.image, site.t(p, "alt")) }}{% else %}<img class="service__deco" src="/static/img/el-{{ ('zigzag', 'loop', 'swirl')[loop.index0 % 3] }}.png" alt="" loading="lazy">{% endif %}
+        {{ m.icon(p.icon) }}
+        <span class="tag">{{ site.s("from") }} {{ site.starts_at(p) }}</span>
+      </div>
+      <div class="card__body"><h3>{{ site.t(p, "nav") }}</h3><p>{{ site.t(p, "summary") }}</p><span class="more">{{ site.s("view_service") }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>

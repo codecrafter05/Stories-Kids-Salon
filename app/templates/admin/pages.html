@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block title %}Pages{% endblock %}
+{% macro line(p, depth) %}
+<li style="--depth: {{ depth }}">
+  <a href="/admin/pages/{{ p.id }}">{{ p.nav_en }}</a>
+  <code>/{{ p.path }}{{ "/" if p.path }}</code>
+  <span class="state{{ ' state--off' if not p.published }}">{{ "Published" if p.published else "Hidden" }}</span>
+</li>
+{% for child in p.children %}{{ line(child, depth + 1) }}{% endfor %}
+{% endmacro %}
+{% block main %}
+<h1>Pages</h1>
+<ul class="list">{% for p in site.pages.values() if not p.parent_id %}{{ line(p, 0) }}{% endfor %}</ul>
+{% endblock %}

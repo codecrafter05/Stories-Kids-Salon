@@ -1,0 +1,8 @@
+<section class="container section faq">
+  {{ m.head(site, s) }}
+  <div>
+    {% for i in s["items"] %}
+    <details{% if loop.first %} open{% endif %}><summary><h3>{{ site.t(i, "title") }}</h3></summary><div class="prose">{{ site.md(site.t(i, "body")) }}</div></details>
+    {% endfor %}
+  </div>
+</section>

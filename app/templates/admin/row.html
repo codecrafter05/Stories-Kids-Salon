@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block main %}
+<form method="post" enctype="multipart/form-data">
+  <header class="bar"><h1>{{ row[t.name] or "New " ~ t.one }}</h1><a href="/admin/{{ t.key }}">Back to {{ t.title }}</a><button>Save</button></header>
+  <section class="panel">
+    {% for spec in t.fields %}{{ form.field(t.kind, row, spec, f) }}{% endfor %}
+    <button class="small small--danger" name="action" value="delete" data-confirm="Delete this {{ t.one }}?" formnovalidate>Delete</button>
+  </section>
+</form>
+{% endblock %}

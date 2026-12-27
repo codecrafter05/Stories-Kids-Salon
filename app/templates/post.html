@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ site.t(post, "meta_title") or site.t(post, "title") }}{% endblock %}
+{% block description %}{{ site.t(post, "meta_desc") or site.t(post, "excerpt") }}{% endblock %}
+{% block picture %}/static/{{ post.image or "img/salon.jpg" }}{% endblock %}
+{% block schema %}
+<script type="application/ld+json">{{ site.crumbs_schema([(site.t(site.pages.home, "nav"), ""), (site.t(site.pages.blog, "nav"), "blog"), (site.t(post, "title"), path)])|tojson }}</script>
+{% endblock %}
+{% block main %}
+<article class="container article">
+  {% set crumbs, last_is_link = [site.pages.home, site.pages.blog], True %}
+  {% include "components/breadcrumbs.html" %}
+  <h1 class="hero__title">{{ site.t(post, "title") }}</h1>
+  <p class="article__meta">{% if post.author %}{{ post.author }} · {% endif %}<time datetime="{{ post.date }}">{{ post.date.strftime("%d/%m/%Y") }}</time></p>
+  <div class="article__image">{{ m.picture(site, post.image, site.t(post, "alt"), "story", True) }}</div>
+  <div class="prose">{{ site.md(site.t(post, "body")) }}</div>
+  <div class="actions">{{ m.book(site, label="book_online") }}{{ m.button(site.s("all_services"), site.url("services"), "white", True) }}</div>
+</article>
+{% if related %}
+<section class="container section">
+  <h2 class="title">{{ site.s("related") }}</h2>
+  {% set posts = related %}{% include "components/posts.html" %}
+</section>
+{% endif %}
+{% endblock %}

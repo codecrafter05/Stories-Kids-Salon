@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Messages{% endblock %}
+{% block main %}
+<h1>Messages</h1>
+{% for r in rows %}
+<article class="panel message{{ ' is-new' if not r.is_read }}">
+  <header><strong>{{ r.name }}</strong><a href="tel:{{ r.phone }}" dir="ltr">{{ r.phone }}</a><time>{{ r.created_at.strftime("%d/%m/%Y %H:%M") }}</time></header>
+  <p dir="auto">{{ r.body }}</p>
+  <form method="post" action="/admin/messages/{{ r.id }}">
+    <button class="small" name="action" value="read">{{ "Mark as new" if r.is_read else "Mark as read" }}</button>
+    <button class="small small--danger" name="action" value="delete" data-confirm="Delete this message?">Delete</button>
+  </form>
+</article>
+{% else %}
+<p class="help">No messages yet. They arrive here from the form on the Contact page.</p>
+{% endfor %}
+{% endblock %}

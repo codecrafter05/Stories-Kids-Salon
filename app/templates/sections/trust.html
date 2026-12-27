@@ -1,0 +1,7 @@
+<section class="container">
+  <ul class="trust">
+    {% for i in s["items"] %}
+    <li>{{ m.icon(i.icon) }}<div><strong>{{ site.t(i, "title") }}</strong><span>{{ site.t(i, "body") }}</span></div></li>
+    {% endfor %}
+  </ul>
+</section>

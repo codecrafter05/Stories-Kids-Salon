@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ site.s("not_found") }} | Stories Kids Salon{% endblock %}
+{% block seo %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="container lost">
+  <img src="/static/img/robot.png" alt="" width="150">
+  <h1 class="hero__title">{{ site.s("not_found") }}</h1>
+  <p class="hero__lead">{{ site.s("not_found_text") }}</p>
+  <div class="actions">{{ m.button(site.t(site.pages.home, "nav"), site.url(), "blue", True) }}{{ m.button(site.s("all_services"), site.url("services"), "white", True) }}</div>
+</section>
+{% endblock %}

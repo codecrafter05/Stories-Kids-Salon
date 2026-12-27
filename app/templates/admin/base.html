@@ -1,0 +1,31 @@
+{% import "admin/field.html" as form %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Dashboard{% endblock %} | Stories Kids Salon</title>
+<link rel="icon" type="image/png" href="/static/img/logo-emblem.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Fredoka:wght@300..700&display=swap">
+<link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+</head>
+<body>
+<aside class="side">
+  <a href="/admin/"><img src="/static/img/logo-main.png" alt="Stories Kids Salon" height="84"></a>
+  <nav>
+    {% set here = request.url.path %}
+    {% for link, name in (("/admin/", "Pages"), ("/admin/prices", "Prices"), ("/admin/posts", "Blog"), ("/admin/reviews", "Reviews"), ("/admin/messages", "Messages"), ("/admin/settings", "Settings"), ("/admin/password", "Password")) %}
+    <a href="{{ link }}"{% if here == link or (link != "/admin/" and here.startswith(link)) or (link == "/admin/" and here.startswith("/admin/pages")) %} class="is-active"{% endif %}>{{ name }}{% if name == "Messages" and unread %} <b>{{ unread }}</b>{% endif %}</a>
+    {% endfor %}
+  </nav>
+  <a href="/" target="_blank">Open the website</a>
+  <form method="post" action="/admin/logout"><button class="link">Log out</button></form>
+</aside>
+<main>
+  {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+  {% block main %}{% endblock %}
+</main>
+<script src="{{ asset('js/admin.js') }}" defer></script>
+</body>
+</html>

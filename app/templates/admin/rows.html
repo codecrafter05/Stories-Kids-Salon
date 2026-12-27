@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block main %}
+<header class="bar"><h1>{{ t.title }}</h1><form method="post"><button>Add {{ t.one }}</button></form></header>
+<ul class="list">
+  {% for r in rows %}
+  {% set on = r.published if t.key == "posts" else r.visible %}
+  <li><a href="/admin/{{ t.key }}/{{ r.id }}">{{ r[t.name] or "Untitled" }}</a><span class="state{{ ' state--off' if not on }}">{{ "Published" if on else "Hidden" }}</span></li>
+  {% else %}
+  <li class="help">Nothing here yet.</li>
+  {% endfor %}
+</ul>
+{% if t.key == "posts" %}<p class="help">Articles appear on the website after you publish the Blog page under Pages.</p>{% endif %}
+{% endblock %}

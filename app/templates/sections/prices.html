@@ -1,0 +1,23 @@
+{% set home = page.key == "home" %}
+<section class="container section" id="prices">
+  {{ m.head(site, s) }}
+  <table class="prices">
+    <thead><tr>
+      <th scope="col">{{ site.s("col_service") }}</th>
+      <th scope="col">{{ site.s("col_for") if home else site.s("col_details") }}</th>
+      <th scope="col">{{ site.s("col_duration") }}</th><th scope="col">{{ site.s("col_price") }}</th>
+      <th scope="col"><span class="sr-only">{{ site.s("book_short") }}</span></th>
+    </tr></thead>
+    <tbody>
+      {% for p in (site.featured_prices() if home else page.prices) if p.visible %}
+      <tr>
+        <th scope="row">{{ site.t(p, "name") }}</th>
+        <td>{% if home %}<a href="{{ site.url(p.page.path) }}">{{ site.t(p.page.parent, "nav") }}</a>{% else %}{{ site.t(p, "note") }}{% endif %}</td>
+        <td class="prices__time">{{ site.t(p, "duration") }}</td>
+        <td class="prices__amount">{{ site.price(p) }}{% if p.old_amount %} <s>{{ site.money(p.old_amount) }}</s>{% endif %}</td>
+        <td class="prices__book"><a href="{{ site.s('fresha') }}" target="_blank" rel="noopener" aria-label="{{ site.s('book_short') }}: {{ site.t(p, 'name') }}">{{ site.s("book_short") }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>

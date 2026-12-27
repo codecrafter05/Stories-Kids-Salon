@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ site.t(page, "meta_title") or site.plain(site.t(page, "h1")) }}{% endblock %}
+{% block description %}{{ site.t(page, "meta_desc") }}{% endblock %}
+{% block picture %}/static/{{ page.image or "img/salon.jpg" }}{% endblock %}
+{% block schema %}
+{% if page.key in ("home", "contact") %}
+<script type="application/ld+json">{{ site.business_schema()|tojson }}</script>
+{% endif %}
+{% if page.path %}
+{% set trail = namespace(rows=[]) %}
+{% for p in site.crumbs(page) %}{% set trail.rows = trail.rows + [(site.t(p, "nav"), p.path)] %}{% endfor %}
+<script type="application/ld+json">{{ site.crumbs_schema(trail.rows)|tojson }}</script>
+{% endif %}
+{% endblock %}
+{% block main %}
+{% include "components/hero.html" %}
+{% for s in page.sections if s.visible %}
+{% include "sections/" ~ s.type ~ ".html" %}
+{% endfor %}
+{% endblock %}

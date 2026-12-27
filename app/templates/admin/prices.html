@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block title %}Prices{% endblock %}
+{% block main %}
+<form method="post">
+  <header class="bar"><h1>Prices</h1><button>Save</button></header>
+  <p class="help">A new price here changes everywhere on the website. To change names or add a service, open its page.</p>
+  {% for page in groups %}
+  <section class="panel">
+    <h2><a href="/admin/pages/{{ page.id }}#prices">{{ page.nav_en }}</a></h2>
+    <table>
+      <tr><th>Service</th><th>Duration</th><th>AED</th><th>Old price</th><th></th></tr>
+      {% for p in page.prices %}
+      <tr>
+        <td>{{ p.name_en }}</td><td>{{ p.duration_en }}</td>
+        <td><input type="number" min="0" name="price.{{ p.id }}.amount" value="{{ p.amount }}" aria-label="{{ p.name_en }} price"></td>
+        <td><input type="number" min="0" name="price.{{ p.id }}.old_amount" value="{{ p.old_amount if p.old_amount }}" aria-label="{{ p.name_en }} old price"></td>
+        <td>{{ form.field("price", p, ("is_from", "From", "check"), f) }}{{ form.field("price", p, ("visible", "Visible", "check"), f) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endfor %}
+</form>
+{% endblock %}

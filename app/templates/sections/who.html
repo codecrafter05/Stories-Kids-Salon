@@ -1,0 +1,13 @@
+<section class="container section">
+  <div class="box box--beige who">
+    <div><img src="/static/img/logo-icon.png" alt="" width="180" loading="lazy">{{ m.head(site, s) }}</div>
+    <div class="who__list">
+      {% for i in s["items"] %}
+      <div class="who__card tone-shadow--{{ loop.cycle('mint', 'pink', 'yellow') }}">
+        {{ m.icon(i.icon) }}
+        <div><h3>{{ site.t(i, "title") }}</h3><div class="prose">{{ site.md(site.t(i, "body")) }}</div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

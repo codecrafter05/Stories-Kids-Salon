@@ -1,0 +1,7 @@
+<nav class="crumbs" aria-label="{{ site.s('breadcrumbs') }}">
+  <ol>
+    {% for p in crumbs %}
+    <li>{% if loop.last and not last_is_link %}<span aria-current="page">{{ site.t(p, "nav") }}</span>{% else %}<a href="{{ site.url(p.path) }}">{{ site.t(p, "nav") }}</a>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>

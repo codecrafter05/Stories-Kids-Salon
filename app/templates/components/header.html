@@ -1,0 +1,41 @@
+{% set other = "en" if site.ar else "ar" %}
+<a class="skip" href="#main">{{ site.s("skip") }}</a>
+<div class="topbar"><span>{{ site.s("address") }}</span><span>{{ site.s("hours") }}</span></div>
+<header class="header">
+  <div class="container header__inner">
+    <a href="{{ site.url() }}" class="header__logo"><img src="/static/img/logo-main.png" alt="Stories Kids Salon" width="79" height="80"></a>
+
+    <nav class="nav" id="nav" aria-label="{{ site.s('menu') }}">
+      <a class="nav__link{{ ' is-active' if not path }}" href="{{ site.url() }}">{{ site.t(site.pages.home, "nav") }}</a>
+      <div class="dropdown" id="dropdown">
+        <button class="nav__link{{ ' is-active' if path.startswith('services') }}" type="button" aria-expanded="false" aria-controls="menu">
+          {{ site.t(site.pages.services, "nav") }}
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dropdown__menu" id="menu">
+          {% for group in site.children("services") %}
+          <div>
+            <a class="dropdown__title" href="{{ site.url(group.path) }}">{{ site.t(group, "nav") }}</a>
+            {% for p in site.children(group.key) %}
+            <a class="nav__link" href="{{ site.url(p.path) }}"><img src="/static/img/ic-{{ p.icon }}.png" alt="">{{ site.t(p, "nav") }}</a>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <a class="dropdown__all" href="{{ site.url('services') }}">{{ site.s("all_services") }}</a>
+        </div>
+      </div>
+      {% for key in ("about", "blog", "contact") if site.live(key) %}
+      {% set p = site.pages[key] %}
+      <a class="nav__link{{ ' is-active' if path.startswith(p.path) }}" href="{{ site.url(p.path) }}">{{ site.t(p, "nav") }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="header__actions">
+      <a class="lang" href="{{ site.url(path, other) }}" lang="{{ other }}" hreflang="{{ other }}">{{ "English" if site.ar else "عربي" }}</a>
+      {{ m.book(site, "yellow", large=False) }}
+      <button class="menu-toggle" id="toggle" type="button" aria-label="{{ site.s('menu') }}" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

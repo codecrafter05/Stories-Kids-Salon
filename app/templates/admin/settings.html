@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block main %}
+<form method="post">
+  <header class="bar"><h1>Settings</h1><button>Save</button></header>
+  {% for group, rows in groups.items() %}
+  <details class="panel"{% if loop.first %} open{% endif %}>
+    <summary>{{ group }}</summary>
+    {% for r in rows %}
+    <div class="field{{ ' pair' if r.kind == 'text' }}">
+      <label><span>{{ r.label }}{% if r.kind == "text" %} <i>English</i>{% endif %}</span><textarea name="{{ r.key }}.en" rows="1">{{ r.value_en }}</textarea></label>
+      {% if r.kind == "text" %}<label dir="rtl"><span>{{ r.label }} <i>العربية</i></span><textarea name="{{ r.key }}.ar" rows="1">{{ r.value_ar }}</textarea></label>{% endif %}
+    </div>
+    {% endfor %}
+  </details>
+  {% endfor %}
+</form>
+{% endblock %}

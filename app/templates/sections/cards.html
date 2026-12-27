@@ -1,0 +1,8 @@
+<section class="container section">
+  {{ m.head(site, s) }}
+  <div class="grid{{ ' grid--3' if s['items']|length % 3 == 0 else ' grid--2' }}">
+    {% for i in s["items"] %}
+    <div class="info tint--{{ loop.cycle('mint', 'pink', 'yellow', 'beige') }}"><h3>{{ site.t(i, "title") }}</h3><div class="prose">{{ site.md(site.t(i, "body")) }}</div></div>
+    {% endfor %}
+  </div>
+</section>

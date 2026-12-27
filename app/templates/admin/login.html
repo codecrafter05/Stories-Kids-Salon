@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Log in | Stories Kids Salon</title>
+<link rel="icon" type="image/png" href="/static/img/logo-emblem.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap">
+<link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+</head>
+<body class="login">
+<form method="post">
+  <img src="/static/img/logo-main.png" alt="Stories Kids Salon" height="130">
+  <h1>Dashboard</h1>
+  {% if error %}<p class="notice notice--error" role="alert">{{ error }}</p>{% endif %}
+  <label><span>Email</span><input name="email" type="email" required autocomplete="username" autofocus></label>
+  <label><span>Password</span><input name="password" type="password" required autocomplete="current-password"></label>
+  <button>Log in</button>
+</form>
+</body>
+</html>

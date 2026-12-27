@@ -1,0 +1,8 @@
+<div class="grid">
+  {% for p in posts %}
+  <a class="card post" href="{{ site.url('blog/' ~ p.slug) }}">
+    <div class="post__image">{{ m.picture(site, p.image, site.t(p, "alt")) }}{% if site.t(p, "topic") %}<span class="tag">{{ site.t(p, "topic") }}</span>{% endif %}</div>
+    <div class="card__body"><h3>{{ site.t(p, "title") }}</h3><p>{{ site.t(p, "excerpt") }}</p><span class="more">{{ site.s("read_article") }}</span></div>
+  </a>
+  {% endfor %}
+</div>

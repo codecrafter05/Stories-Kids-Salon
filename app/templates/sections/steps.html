@@ -1,0 +1,10 @@
+<section class="container section">
+  <div class="box box--mint">
+    {{ m.head(site, s, center=True) }}
+    <ol class="steps">
+      {% for i in s["items"] %}
+      <li><span class="steps__number tone--{{ loop.cycle('mint', 'yellow', 'pink') }}">{{ loop.index }}</span><div><h3>{{ site.t(i, "title") }}</h3><div class="prose">{{ site.md(site.t(i, "body")) }}</div></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

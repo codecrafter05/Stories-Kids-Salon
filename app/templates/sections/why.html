@@ -1,0 +1,11 @@
+<section class="why">
+  <img class="why__deco" src="/static/img/el-zigzag.png" alt="" loading="lazy">
+  <div class="container why__inner">
+    <div>{{ m.head(site, s) }}</div>
+    <ul class="why__list">
+      {% for i in s["items"] %}
+      <li>{{ m.icon(i.icon) }}<div><h3>{{ site.t(i, "title") }}</h3><div class="prose">{{ site.md(site.t(i, "body")) }}</div></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

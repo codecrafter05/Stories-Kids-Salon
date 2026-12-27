@@ -1,0 +1,27 @@
+{% set home = page.key == "home" %}
+<section class="container hero{{ ' hero--inner' if not home }}">
+  <div class="hero__text">
+    {% if home %}
+    <a class="hero__badge" href="{{ site.s('fresha') }}" target="_blank" rel="noopener"><b>{{ site.s("fresha_rating") }}/5</b>{{ site.s("hero_badge") }}</a>
+    {% else %}
+    {% set crumbs = site.crumbs(page) %}
+    {% include "components/breadcrumbs.html" %}
+    {% endif %}
+    <h1 class="hero__title">{{ site.heading(site.t(page, "h1")) }}</h1>
+    <div class="hero__lead prose">{{ site.md(site.t(page, "intro")) }}</div>
+    {% if page.key not in ("privacy", "terms") %}
+    <div class="actions">{{ m.book(site, label="book_online") }}{{ m.call(site) }}</div>
+    {% endif %}
+  </div>
+  {% if page.key not in ("privacy", "terms", "blog") %}
+  <div class="hero__visual">
+    <img class="hero__deco hero__deco--a" src="/static/img/el-{{ 'swirl' if page.color in ('mint', 'yellow', '') else 'loop' }}.png" alt="">
+    <img class="hero__deco hero__deco--b" src="/static/img/el-{{ 'zigzag' if page.color in ('mint', 'pink') else 'arc' }}.png" alt="">
+    <div class="hero__arch tone--{{ page.color or 'mint' }}">{{ m.picture(site, page.image, site.t(page, "alt"), page.icon, True) }}</div>
+    {% if home %}
+    <img class="hero__robot" src="/static/img/robot.png" alt="">
+    <p class="hero__bubble">{{ site.s("bubble") }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>

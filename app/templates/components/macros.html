@@ -1,0 +1,33 @@
+{# Small pieces shared by all pages #}
+
+{% macro button(label, href, style="yellow", large=False, new_tab=False) %}
+<a class="btn btn--{{ style }}{{ ' btn--lg' if large }}" href="{{ href }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro book(site, style="blue", label="book", large=True) %}
+{{ button(site.s(label), site.s("fresha"), style, large, True) }}
+{% endmacro %}
+
+{% macro call(site, style="white") %}
+<a class="btn btn--{{ style }} btn--lg" href="{{ site.phone_link }}">{{ site.s("call") }} <span dir="ltr">{{ site.s("phone") }}</span></a>
+{% endmacro %}
+
+{# A picture, or a brand pattern while no picture is uploaded #}
+{% macro picture(site, src, alt="", icon="", eager=False) %}
+{% if src %}
+<img src="{{ site.image(src) }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+{% else %}
+<div class="placeholder">{% if icon %}<img src="/static/img/ic-{{ icon }}.png" alt="" loading="lazy">{% endif %}</div>
+{% endif %}
+{% endmacro %}
+
+{% macro icon(name) %}<img class="icon" src="/static/img/ic-{{ name or 'services' }}.png" alt="" loading="lazy">{% endmacro %}
+
+{# Small line, H2 and introduction #}
+{% macro head(site, s, center=False) %}
+<div class="section-head{{ ' section-head--center' if center }}">
+  {% if site.t(s, "eyebrow") %}<p class="eyebrow">{{ site.t(s, "eyebrow") }}</p>{% endif %}
+  {% if site.t(s, "title") %}<h2 class="title">{{ site.heading(site.t(s, "title")) }}</h2>{% endif %}
+  {% if site.t(s, "body") %}<div class="lead prose">{{ site.md(site.t(s, "body")) }}</div>{% endif %}
+</div>
+{% endmacro %}

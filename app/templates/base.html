@@ -1,0 +1,35 @@
+{% import "components/macros.html" as m %}
+<!doctype html>
+<html lang="{{ 'ar-AE' if site.ar else 'en-AE' }}" dir="{{ 'rtl' if site.ar else 'ltr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+{% block seo %}
+<link rel="canonical" href="{{ site.absolute(path) }}">
+<link rel="alternate" hreflang="en-AE" href="{{ site.absolute(path, 'en') }}">
+<link rel="alternate" hreflang="ar-AE" href="{{ site.absolute(path, 'ar') }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.absolute(path, 'en') }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stories Kids Salon">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ site.absolute(path) }}">
+<meta property="og:locale" content="{{ 'ar_AE' if site.ar else 'en_AE' }}">
+<meta property="og:image" content="{{ site.absolute('').split('/ar/')[0].rstrip('/') }}{% block picture %}/static/img/salon.jpg{% endblock %}">
+{% endblock %}
+<link rel="icon" type="image/png" href="/static/img/logo-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Fredoka:wdth,wght@75..125,300..700&display=swap">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block schema %}{% endblock %}
+</head>
+<body>
+{% include "components/header.html" %}
+<main id="main">{% block main %}{% endblock %}</main>
+{% include "components/footer.html" %}
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

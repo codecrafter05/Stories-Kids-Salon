@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ page.nav_en }}{% endblock %}
+{% block main %}
+<form method="post" enctype="multipart/form-data" id="editor">
+  <button class="default" tabindex="-1" aria-hidden="true">Save</button>
+  <input type="hidden" name="open">
+  <header class="bar">
+    <h1>{{ page.nav_en }}</h1>
+    {{ form.field("page", page, ("published", "Published", "check"), f) }}
+    <a href="{{ site.url(page.path) }}" target="_blank">English page</a>
+    <a href="{{ site.url(page.path, 'ar') }}" target="_blank">Arabic page</a>
+    <button>Save</button>
+  </header>
+
+  <details class="panel" id="top" open>
+    <summary>Top of the page</summary>
+    <p class="help">In titles: *word* is pink and _words_ get a yellow underline.</p>
+    {% for spec in f.PAGE %}{{ form.field("page", page, spec, f) }}{% endfor %}
+  </details>
+
+  <details class="panel" id="seo">
+    <summary>Google (SEO)</summary>
+    {% for spec in f.SEO %}{{ form.field("page", page, spec, f) }}{% endfor %}
+  </details>
+
+  {% if page.prices or page.parent and page.parent.parent %}
+  <details class="panel" id="prices">
+    <summary>Prices ({{ page.prices|length }})</summary>
+    {% for p in page.prices %}
+    <details class="item"><summary>{{ p.name_en }} <em>AED {{ p.amount }}</em></summary>
+      {% for spec in f.PRICE %}{{ form.field("price", p, spec, f) }}{% endfor %}
+      <p class="help">To show this price inside a text, write {price:{{ p.code }}}</p>
+      <button class="small small--danger" name="action" value="delete-price:{{ p.id }}" data-confirm="Delete this service?">Delete</button>
+    </details>
+    {% endfor %}
+    <button class="small" name="action" value="add-price">Add service</button>
+  </details>
+  {% endif %}
+
+  {% for s in page.sections %}
+  <details class="panel{{ ' panel--off' if not s.visible }}" id="s{{ s.id }}">
+    <summary>{{ f.SECTION_NAMES[s.type] }} <em>{{ site.plain(s.title_en) }}</em></summary>
+    <div class="tools">{{ form.field("section", s, ("visible", "Show this section", "check"), f) }}{{ form.move("section", s.id) }}</div>
+    {% if s.type != "trust" %}{% for spec in f.SECTION %}{{ form.field("section", s, spec, f) }}{% endfor %}{% endif %}
+    {% if s.type == "text" %}{% for spec in f.SECTION_PICTURE %}{{ form.field("section", s, spec, f) }}{% endfor %}{% endif %}
+    {% if s.type in f.ITEMS %}
+    {% for i in s["items"] %}
+    <details class="item" id="i{{ i.id }}"><summary>{{ i.title_en or "Item " ~ loop.index }}</summary>
+      {% for spec in f.ITEMS[s.type] %}{{ form.field("item", i, spec, f) }}{% endfor %}
+      <div class="tools">{{ form.move("item", i.id) }}<button class="small small--danger" name="action" value="delete-item:{{ i.id }}" data-confirm="Delete this item?">Delete</button></div>
+    </details>
+    {% endfor %}
+    <button class="small" name="action" value="add-item:{{ s.id }}">Add item</button>
+    {% endif %}
+  </details>
+  {% endfor %}
+</form>
+{% endblock %}

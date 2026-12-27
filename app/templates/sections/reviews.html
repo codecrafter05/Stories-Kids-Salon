@@ -1,0 +1,29 @@
+{% set reviews = site.reviews() %}
+<section class="container section" id="reviews">
+  {{ m.head(site, s) }}
+  {% if site.s("reviews_widget") %}
+  <div class="reviews__widget">{{ site.s("reviews_widget")|safe }}</div>
+  {% else %}
+  <div class="ratings">
+    {% for name, link in (("fresha", site.s("fresha")), ("google", site.s("google_reviews"))) %}
+    <a class="rating" href="{{ link }}" target="_blank" rel="noopener">
+      <b>{{ site.s(name ~ "_rating") }}</b>
+      <span><strong>{{ name|capitalize }}</strong>{{ site.s(name ~ "_count") }} {{ site.s("reviews_word") }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% if reviews %}
+  <div class="slider" id="slider">
+    {% for r in reviews %}
+    <blockquote class="slide"{% if not loop.first %} hidden{% endif %}><p>{{ site.t(r, "text") }}</p><footer>{{ r.name }}{% if r.source %} · {{ r.source }}{% endif %}</footer></blockquote>
+    {% endfor %}
+    {% if reviews|length > 1 %}
+    <div class="slider__nav">
+      <button type="button" data-step="-1" aria-label="{{ site.s('previous') }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-step="1" aria-label="{{ site.s('next') }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% endif %}
+</section>

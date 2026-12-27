@@ -1,0 +1,12 @@
+<section class="container section">
+  {{ m.head(site, s, center=True) }}
+  <div class="gallery">
+    {% for i in s["items"] %}
+    {% if i.image %}
+    <button class="gallery__item tone--{{ loop.cycle('mint', 'yellow', 'pink') }}" type="button" aria-label="{{ site.t(i, 'title') }}">{{ m.picture(site, i.image, site.t(i, "title")) }}</button>
+    {% else %}
+    <div class="gallery__item tone--{{ loop.cycle('mint', 'yellow', 'pink') }}">{{ m.picture(site, "", "", page.icon) }}</div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

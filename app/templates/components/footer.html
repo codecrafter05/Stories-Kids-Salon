@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col footer__col--wide">
+      <img src="/static/img/logo-emblem.png" alt="Stories Kids Salon" width="130" height="130" loading="lazy">
+      <p>{{ site.s("footer_text") }}</p>
+    </div>
+    {% for group in site.children("services") %}
+    <div class="footer__col">
+      <h2><a href="{{ site.url(group.path) }}">{{ site.t(group, "nav") }}</a></h2>
+      {% for p in site.children(group.key) %}<a href="{{ site.url(p.path) }}">{{ site.t(p, "nav") }}</a>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="footer__col">
+      <h2>{{ site.s("footer_salon") }}</h2>
+      {% for key in ("services", "about", "blog", "contact") if site.live(key) %}
+      <a href="{{ site.url(site.pages[key].path) }}">{{ site.t(site.pages[key], "nav") }}</a>
+      {% endfor %}
+      {% if site.s("instagram") %}<a href="{{ site.s('instagram') }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+    </div>
+    <div class="footer__col footer__col--wide">
+      <h2>{{ site.s("footer_visit") }}</h2>
+      <p>{{ site.s("address") }}</p>
+      <p>{{ site.s("hours") }}</p>
+      <a href="{{ site.phone_link }}"><span dir="ltr">{{ site.s("phone") }}</span></a>
+      {{ m.book(site, "yellow", large=False) }}
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {{ site.s("copyright") }}</span>
+    {% for key in ("privacy", "terms") if site.live(key) %}
+    <a href="{{ site.url(site.pages[key].path) }}">{{ site.t(site.pages[key], "nav") }}</a>
+    {% endfor %}
+  </div>
+</footer>
+<div class="mobile-book">{{ m.book(site) }}</div>

@@ -1,0 +1,7 @@
+{% set posts = site.posts(3 if page.key == "home" else None) if site.live("blog") else [] %}
+{% if posts %}
+<section class="container section">
+  {{ m.head(site, s) }}
+  {% include "components/posts.html" %}
+</section>
+{% endif %}

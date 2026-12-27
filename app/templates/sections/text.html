@@ -1,0 +1,4 @@
+<section class="container section text{{ ' text--picture' if s.image or s.alt_en }}">
+  <div>{{ m.head(site, s) }}</div>
+  {% if s.image or s.alt_en %}<div class="text__picture">{{ m.picture(site, s.image, site.t(s, "alt"), "store") }}</div>{% endif %}
+</section>

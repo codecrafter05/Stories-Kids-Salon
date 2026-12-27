@@ -1,0 +1,19 @@
+<section class="visit pattern">
+  <div class="visit__card">
+    <div class="visit__info">
+      {{ m.head(site, s) }}
+      <ul>
+        <li>{{ m.icon("location") }}<span>{{ site.s("address") }}<br><small>{{ site.s("directions_note") }}</small></span></li>
+        <li>{{ m.icon("timings") }}<span>{{ site.s("hours") }}</span></li>
+        <li>{{ m.icon("contact") }}<a href="{{ site.phone_link }}"><span dir="ltr">{{ site.s("phone") }}</span></a></li>
+        {% if site.s("whatsapp") %}<li>{{ m.icon("notification") }}<a href="{{ site.s('whatsapp') }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+        {% if page.key != "home" %}
+        <li>{{ m.icon("store") }}<span>{{ site.s("getting_here") }}</span></li>
+        <li>{{ m.icon("prices") }}<span>{{ site.s("payment") }}</span></li>
+        {% endif %}
+      </ul>
+      <div class="actions">{{ m.button(site.s("directions"), site.s("map_link"), "yellow", True, True) }}{{ m.book(site, "white") }}</div>
+    </div>
+    <iframe class="visit__map" src="{{ site.s('map_embed') }}" title="{{ site.s('map_title') }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
